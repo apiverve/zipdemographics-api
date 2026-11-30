@@ -1,0 +1,16 @@
+name: apiverve_zipdemographics
+description: "ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition."
+version: 1.2.7
+homepage: https://apiverve.com/marketplace/zipdemographics?utm_source=dart&utm_medium=referral&utm_content=homepage
+repository: https://github.com/apiverve/zipdemographics-api/tree/main/dart
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  http: ^1.1.0
+  http_parser: ^4.0.0
+
+dev_dependencies:
+  lints: ^3.0.0
+  test: ^1.24.0
