@@ -11,7 +11,7 @@ namespace APIVerve.API.ZIPDemographics
     public class ZIPDemographicsQueryOptions
     {
         /// <summary>
-        /// 5-digit US ZIP code
+        /// 5-digit US ZIP code (ZIP+4 like 78701-1234 and ZIPs whose leading zero a spreadsheet dropped, like 2108, are accepted)
         /// </summary>
         [JsonProperty("zip")]
         public string Zip { get; set; }
