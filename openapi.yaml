@@ -29,7 +29,9 @@ paths:
           schema:
             type: string
           required: true
-          description: 5-digit US ZIP code
+          description: >-
+            5-digit US ZIP code (ZIP+4 like 78701-1234 and ZIPs whose leading
+            zero a spreadsheet dropped, like 2108, are accepted)
           example: '90210'
       responses:
         '200':
