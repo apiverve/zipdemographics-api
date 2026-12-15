@@ -1,7 +1,7 @@
 ZIP Demographics API
 ============
 
-ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.
+ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 
 [![NuGet version](https://img.shields.io/nuget/v/APIVerve.API.ZIPDemographics.svg)](https://www.nuget.org/packages/APIVerve.API.ZIPDemographics)
@@ -60,7 +60,8 @@ class Program
         var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new ZIPDemographicsQueryOptions {
-            Zip = "90210"
+            Zip = "90210",
+            Details = true
         };
 
         // Make the API call
@@ -124,7 +125,8 @@ public class Example
         var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new ZIPDemographicsQueryOptions {
-            Zip = "90210"
+            Zip = "90210",
+            Details = true
         };
 
         var response = await apiClient.ExecuteAsync(queryOptions);
@@ -156,7 +158,8 @@ public class Example
         var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new ZIPDemographicsQueryOptions {
-            Zip = "90210"
+            Zip = "90210",
+            Details = true
         };
 
         var response = apiClient.Execute(queryOptions);
@@ -193,7 +196,8 @@ public class Example
         var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]");
 
         var queryOptions = new ZIPDemographicsQueryOptions {
-            Zip = "90210"
+            Zip = "90210",
+            Details = true
         };
 
         try
@@ -249,7 +253,8 @@ public class Example
         apiClient.SetRetryDelay(2000);     // Wait 2 seconds between retries
 
         var queryOptions = new ZIPDemographicsQueryOptions {
-            Zip = "90210"
+            Zip = "90210",
+            Details = true
         };
 
         try
@@ -290,7 +295,8 @@ apiClient.AddCustomHeader("X-Custom-Header", "custom-value");
 apiClient.AddCustomHeader("X-Request-ID", Guid.NewGuid().ToString());
 
 var queryOptions = new ZIPDemographicsQueryOptions {
-    Zip = "90210"
+    Zip = "90210",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -316,7 +322,8 @@ apiClient.SetLogger(message =>
 });
 
 var queryOptions = new ZIPDemographicsQueryOptions {
-    Zip = "90210"
+    Zip = "90210",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -334,7 +341,8 @@ apiClient.SetMaxRetries(3);           // Retry up to 3 times (default: 0, max: 3
 apiClient.SetRetryDelay(1500);        // Wait 1.5 seconds between retries (default: 1000ms)
 
 var queryOptions = new ZIPDemographicsQueryOptions {
-    Zip = "90210"
+    Zip = "90210",
+    Details = true
 };
 
 var response = await apiClient.ExecuteAsync(queryOptions);
@@ -346,7 +354,8 @@ The API client implements `IDisposable` for proper resource cleanup:
 
 ```csharp
 var queryOptions = new ZIPDemographicsQueryOptions {
-    Zip = "90210"
+    Zip = "90210",
+    Details = true
 };
 
 using (var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]"))
@@ -368,16 +377,22 @@ using (var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]"))
   "data": {
     "zip": "90210",
     "name": "ZCTA5 90210",
+    "city": "Beverly Hills",
+    "state": "California",
+    "stateCode": "CA",
+    "county": "Los Angeles County",
+    "countyFips": "06037",
     "acsYear": 2024,
     "population": {
       "total": 19004,
       "male": 9417,
       "female": 9587,
-      "medianAge": 51
+      "medianAge": 51.9
     },
     "income": {
       "medianHousehold": 187801,
-      "perCapita": 147098
+      "perCapita": 147098,
+      "medianHouseholdTopCoded": false
     },
     "housing": {
       "medianHomeValue": 2000001,
@@ -387,7 +402,10 @@ using (var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]"))
       "vacantUnits": 1502,
       "ownerOccupied": 5679,
       "renterOccupied": 2350,
-      "homeOwnershipRate": 70.7
+      "homeOwnershipRate": 70.7,
+      "medianHomeValueTopCoded": true,
+      "medianRentTopCoded": false,
+      "averageHouseholdSize": 2.36
     },
     "education": {
       "collegeEducatedPct": 68.1,
@@ -422,8 +440,30 @@ using (var apiClient = new ZIPDemographicsAPIClient("[YOUR_API_KEY]"))
     "formatted": {
       "medianHouseholdIncome": "$187,801",
       "perCapitaIncome": "$147,098",
-      "medianHomeValue": "$2,000,001",
+      "medianHomeValue": "$2,000,000+",
       "medianRent": "$3,251"
+    },
+    "details": {
+      "households": 8029,
+      "age": {
+        "under18Pct": 15.2,
+        "over65Pct": 30.9
+      },
+      "commute": {
+        "meanMinutes": 28.4,
+        "driveAlonePct": 56.3,
+        "publicTransitPct": 0.7,
+        "walkedPct": 4.3,
+        "workFromHomePct": 35.1
+      },
+      "broadbandPct": 94.7,
+      "healthInsuredPct": 97.3,
+      "povertyRate": 9.2,
+      "otherLanguagePct": 44.1,
+      "veteranPct": 3.8,
+      "giniIndex": 0.5947,
+      "medianYearBuilt": 1966,
+      "rentBurdenPct": 41.3
     }
   }
 }

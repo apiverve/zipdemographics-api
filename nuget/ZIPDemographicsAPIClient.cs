@@ -67,7 +67,8 @@ namespace APIVerve.API.ZIPDemographics
         /// <summary>Validation rules for parameters</summary>
         private static readonly Dictionary<string, ValidationRule> _validationRules = new Dictionary<string, ValidationRule>
         {
-            { "zip", new ValidationRule { Type = "string", Required = true, MinLength = 3, MaxLength = 10 } }
+            { "zip", new ValidationRule { Type = "string", Required = true, MinLength = 3, MaxLength = 10 } },
+            { "details", new ValidationRule { Type = "boolean", Required = false } }
         };
 
         /// <summary>Format validation patterns</summary>
