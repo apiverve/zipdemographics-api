@@ -15,7 +15,7 @@ use APIVerve\Zipdemographics\Exceptions\ValidationException;
  * @example Basic usage
  * ```php
  * $client = new Client('your_api_key');
- * $response = $client->execute(['zip' => '90210']);
+ * $response = $client->execute(['zip' => '90210', 'details' => true]);
  * print_r($response);
  * ```
  *
@@ -34,7 +34,8 @@ class Client
      * Validation rules for parameters
      */
     private const VALIDATION_RULES = [
-        'zip' => ['type' => 'string', 'required' => true, 'minLength' => 3, 'maxLength' => 10]
+        'zip' => ['type' => 'string', 'required' => true, 'minLength' => 3, 'maxLength' => 10],
+        'details' => ['type' => 'boolean', 'required' => false]
     ];
 
     /**
