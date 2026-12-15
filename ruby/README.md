@@ -1,6 +1,6 @@
 # ZIP Demographics API - Ruby Gem
 
-ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.
+ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 ## Installation
 
@@ -35,7 +35,10 @@ require 'apiverve_zipdemographics'
 client = APIVerve::Zipdemographics::Client.new(api_key: "YOUR_API_KEY")
 
 # Make a request
-response = client.execute({ zip: "90210" })
+response = client.execute({
+  zip: "90210",
+  details: true
+})
 
 # Print the response
 puts response
@@ -46,7 +49,7 @@ puts response
 
 ```ruby
 begin
-  response = client.execute({ zip: "90210" })
+  response = client.execute({ zip: "90210", details: true })
   puts response["data"]
 rescue APIVerve::Zipdemographics::ValidationError => e
   puts "Validation error: #{e.errors.join(', ')}"
@@ -75,16 +78,22 @@ client = APIVerve::Zipdemographics::Client.new(
   "data": {
     "zip": "90210",
     "name": "ZCTA5 90210",
+    "city": "Beverly Hills",
+    "state": "California",
+    "stateCode": "CA",
+    "county": "Los Angeles County",
+    "countyFips": "06037",
     "acsYear": 2024,
     "population": {
       "total": 19004,
       "male": 9417,
       "female": 9587,
-      "medianAge": 51
+      "medianAge": 51.9
     },
     "income": {
       "medianHousehold": 187801,
-      "perCapita": 147098
+      "perCapita": 147098,
+      "medianHouseholdTopCoded": false
     },
     "housing": {
       "medianHomeValue": 2000001,
@@ -94,7 +103,10 @@ client = APIVerve::Zipdemographics::Client.new(
       "vacantUnits": 1502,
       "ownerOccupied": 5679,
       "renterOccupied": 2350,
-      "homeOwnershipRate": 70.7
+      "homeOwnershipRate": 70.7,
+      "medianHomeValueTopCoded": true,
+      "medianRentTopCoded": false,
+      "averageHouseholdSize": 2.36
     },
     "education": {
       "collegeEducatedPct": 68.1,
@@ -129,8 +141,30 @@ client = APIVerve::Zipdemographics::Client.new(
     "formatted": {
       "medianHouseholdIncome": "$187,801",
       "perCapitaIncome": "$147,098",
-      "medianHomeValue": "$2,000,001",
+      "medianHomeValue": "$2,000,000+",
       "medianRent": "$3,251"
+    },
+    "details": {
+      "households": 8029,
+      "age": {
+        "under18Pct": 15.2,
+        "over65Pct": 30.9
+      },
+      "commute": {
+        "meanMinutes": 28.4,
+        "driveAlonePct": 56.3,
+        "publicTransitPct": 0.7,
+        "walkedPct": 4.3,
+        "workFromHomePct": 35.1
+      },
+      "broadbandPct": 94.7,
+      "healthInsuredPct": 97.3,
+      "povertyRate": 9.2,
+      "otherLanguagePct": 44.1,
+      "veteranPct": 3.8,
+      "giniIndex": 0.5947,
+      "medianYearBuilt": 1966,
+      "rentBurdenPct": 41.3
     }
   }
 }

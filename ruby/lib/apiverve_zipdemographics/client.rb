@@ -10,7 +10,7 @@ module APIVerve
     #
     # @example Basic usage
     #   client = APIVerve::Zipdemographics::Client.new(api_key: "your_api_key")
-    #   response = client.execute({ zip: "90210" })
+    #   response = client.execute({ zip: "90210", details: true })
     #   puts response
     #
     # @see https://apiverve.com/marketplace/zipdemographics?utm_source=ruby&utm_medium=referral&utm_content=readme
@@ -19,7 +19,7 @@ module APIVerve
       DEFAULT_TIMEOUT = 30
 
       # Validation rules for parameters
-      VALIDATION_RULES = { 'zip' => { type: 'string', required: true, min_length: 3, max_length: 10 } }
+      VALIDATION_RULES = { 'zip' => { type: 'string', required: true, min_length: 3, max_length: 10 }, 'details' => { type: 'boolean', required: false } }
 
       # Format validation patterns
       FORMAT_PATTERNS = {
