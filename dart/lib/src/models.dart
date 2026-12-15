@@ -58,6 +58,11 @@ class PremiumInfo {
 class ZipdemographicsData {
   String? zip;
   String? name;
+  String? city;
+  String? state;
+  String? stateCode;
+  String? county;
+  String? countyFips;
   num? acsYear;
   ZipdemographicsDataPopulation? population;
   ZipdemographicsDataIncome? income;
@@ -66,10 +71,16 @@ class ZipdemographicsData {
   ZipdemographicsDataEmployment? employment;
   ZipdemographicsDataRace? race;
   ZipdemographicsDataFormatted? formatted;
+  ZipdemographicsDataDetails? details;
 
   ZipdemographicsData({
     this.zip,
     this.name,
+    this.city,
+    this.state,
+    this.stateCode,
+    this.county,
+    this.countyFips,
     this.acsYear,
     this.population,
     this.income,
@@ -78,11 +89,17 @@ class ZipdemographicsData {
     this.employment,
     this.race,
     this.formatted,
+    this.details,
   });
 
   factory ZipdemographicsData.fromJson(Map<String, dynamic> json) => ZipdemographicsData(
       zip: json['zip'],
       name: json['name'],
+      city: json['city'],
+      state: json['state'],
+      stateCode: json['stateCode'],
+      county: json['county'],
+      countyFips: json['countyFips'],
       acsYear: json['acsYear'],
       population: json['population'] != null ? ZipdemographicsDataPopulation.fromJson(json['population']) : null,
       income: json['income'] != null ? ZipdemographicsDataIncome.fromJson(json['income']) : null,
@@ -91,6 +108,7 @@ class ZipdemographicsData {
       employment: json['employment'] != null ? ZipdemographicsDataEmployment.fromJson(json['employment']) : null,
       race: json['race'] != null ? ZipdemographicsDataRace.fromJson(json['race']) : null,
       formatted: json['formatted'] != null ? ZipdemographicsDataFormatted.fromJson(json['formatted']) : null,
+      details: json['details'] != null ? ZipdemographicsDataDetails.fromJson(json['details']) : null,
     );
 }
 
@@ -118,15 +136,18 @@ class ZipdemographicsDataPopulation {
 class ZipdemographicsDataIncome {
   num? medianHousehold;
   num? perCapita;
+  bool? medianHouseholdTopCoded;
 
   ZipdemographicsDataIncome({
     this.medianHousehold,
     this.perCapita,
+    this.medianHouseholdTopCoded,
   });
 
   factory ZipdemographicsDataIncome.fromJson(Map<String, dynamic> json) => ZipdemographicsDataIncome(
       medianHousehold: json['medianHousehold'],
       perCapita: json['perCapita'],
+      medianHouseholdTopCoded: json['medianHouseholdTopCoded'],
     );
 }
 
@@ -139,6 +160,9 @@ class ZipdemographicsDataHousing {
   num? ownerOccupied;
   num? renterOccupied;
   num? homeOwnershipRate;
+  bool? medianHomeValueTopCoded;
+  bool? medianRentTopCoded;
+  num? averageHouseholdSize;
 
   ZipdemographicsDataHousing({
     this.medianHomeValue,
@@ -149,6 +173,9 @@ class ZipdemographicsDataHousing {
     this.ownerOccupied,
     this.renterOccupied,
     this.homeOwnershipRate,
+    this.medianHomeValueTopCoded,
+    this.medianRentTopCoded,
+    this.averageHouseholdSize,
   });
 
   factory ZipdemographicsDataHousing.fromJson(Map<String, dynamic> json) => ZipdemographicsDataHousing(
@@ -160,6 +187,9 @@ class ZipdemographicsDataHousing {
       ownerOccupied: json['ownerOccupied'],
       renterOccupied: json['renterOccupied'],
       homeOwnershipRate: json['homeOwnershipRate'],
+      medianHomeValueTopCoded: json['medianHomeValueTopCoded'],
+      medianRentTopCoded: json['medianRentTopCoded'],
+      averageHouseholdSize: json['averageHouseholdSize'],
     );
 }
 
@@ -307,14 +337,98 @@ class ZipdemographicsDataFormatted {
     );
 }
 
+class ZipdemographicsDataDetails {
+  num? households;
+  ZipdemographicsDataDetailsAge? age;
+  ZipdemographicsDataDetailsCommute? commute;
+  num? broadbandPct;
+  num? healthInsuredPct;
+  num? povertyRate;
+  num? otherLanguagePct;
+  num? veteranPct;
+  num? giniIndex;
+  num? medianYearBuilt;
+  num? rentBurdenPct;
+
+  ZipdemographicsDataDetails({
+    this.households,
+    this.age,
+    this.commute,
+    this.broadbandPct,
+    this.healthInsuredPct,
+    this.povertyRate,
+    this.otherLanguagePct,
+    this.veteranPct,
+    this.giniIndex,
+    this.medianYearBuilt,
+    this.rentBurdenPct,
+  });
+
+  factory ZipdemographicsDataDetails.fromJson(Map<String, dynamic> json) => ZipdemographicsDataDetails(
+      households: json['households'],
+      age: json['age'] != null ? ZipdemographicsDataDetailsAge.fromJson(json['age']) : null,
+      commute: json['commute'] != null ? ZipdemographicsDataDetailsCommute.fromJson(json['commute']) : null,
+      broadbandPct: json['broadbandPct'],
+      healthInsuredPct: json['healthInsuredPct'],
+      povertyRate: json['povertyRate'],
+      otherLanguagePct: json['otherLanguagePct'],
+      veteranPct: json['veteranPct'],
+      giniIndex: json['giniIndex'],
+      medianYearBuilt: json['medianYearBuilt'],
+      rentBurdenPct: json['rentBurdenPct'],
+    );
+}
+
+class ZipdemographicsDataDetailsAge {
+  num? under18Pct;
+  num? over65Pct;
+
+  ZipdemographicsDataDetailsAge({
+    this.under18Pct,
+    this.over65Pct,
+  });
+
+  factory ZipdemographicsDataDetailsAge.fromJson(Map<String, dynamic> json) => ZipdemographicsDataDetailsAge(
+      under18Pct: json['under18Pct'],
+      over65Pct: json['over65Pct'],
+    );
+}
+
+class ZipdemographicsDataDetailsCommute {
+  num? meanMinutes;
+  num? driveAlonePct;
+  num? publicTransitPct;
+  num? walkedPct;
+  num? workFromHomePct;
+
+  ZipdemographicsDataDetailsCommute({
+    this.meanMinutes,
+    this.driveAlonePct,
+    this.publicTransitPct,
+    this.walkedPct,
+    this.workFromHomePct,
+  });
+
+  factory ZipdemographicsDataDetailsCommute.fromJson(Map<String, dynamic> json) => ZipdemographicsDataDetailsCommute(
+      meanMinutes: json['meanMinutes'],
+      driveAlonePct: json['driveAlonePct'],
+      publicTransitPct: json['publicTransitPct'],
+      walkedPct: json['walkedPct'],
+      workFromHomePct: json['workFromHomePct'],
+    );
+}
+
 class ZipdemographicsRequest {
   String zip;
+  bool? details;
 
   ZipdemographicsRequest({
     required this.zip,
+    this.details,
   });
 
   Map<String, dynamic> toJson() => {
       'zip': zip,
+      if (details != null) 'details': details,
     };
 }

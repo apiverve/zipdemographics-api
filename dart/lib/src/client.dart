@@ -50,6 +50,7 @@ final _formatPatterns = {
 ///
 /// Parameters:
 /// * [zip] (required) - 5-digit US ZIP code (ZIP+4 like 78701-1234 and ZIPs whose leading zero a spreadsheet dropped, like 2108, are accepted) [minLength: 3, maxLength: 10]
+/// * [details] - Include the extended profile: commute, broadband, health insurance, poverty, language, veterans, age bands, housing age and rent burden
 class ZipdemographicsClient {
   final String apiKey;
   final String baseUrl;
@@ -58,6 +59,7 @@ class ZipdemographicsClient {
   /// Validation rules for parameters.
   static final Map<String, ValidationRule> _validationRules = <String, ValidationRule>{
     'zip': ValidationRule(type: 'string', required: true, minLength: 3, maxLength: 10),
+    'details': ValidationRule(type: 'boolean', required: false),
   };
 
   ZipdemographicsClient(this.apiKey, {
