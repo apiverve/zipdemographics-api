@@ -15,7 +15,8 @@ const api = new zipdemographicsAPI({
 
 // Example query
 var query = {
-  zip: "90210"
+  zip: "90210",
+  details: false
 };
 
 // Make the API request using callback

@@ -1,6 +1,6 @@
 # ZIP Demographics API
 
-ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.
+ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 [![npm version](https://img.shields.io/npm/v/@apiverve/zipdemographics.svg)](https://www.npmjs.com/package/@apiverve/zipdemographics)
 
@@ -57,7 +57,8 @@ Using the API is simple. All you have to do is make a request. The API will retu
 
 ```javascript
 var query = {
-  zip: "90210"
+  zip: "90210",
+  details: false
 };
 
 api.execute(query, function (error, data) {
@@ -77,7 +78,8 @@ You can also use promises to make requests. The API returns a promise that you c
 
 ```javascript
 var query = {
-  zip: "90210"
+  zip: "90210",
+  details: false
 };
 
 api.execute(query)
@@ -98,7 +100,8 @@ You can also use async/await to make requests. The API returns a promise that yo
 ```javascript
 async function makeRequest() {
     var query = {
-  zip: "90210"
+  zip: "90210",
+  details: false
 };
 
     try {
@@ -121,16 +124,22 @@ async function makeRequest() {
   "data": {
     "zip": "90210",
     "name": "ZCTA5 90210",
+    "city": "Beverly Hills",
+    "state": "California",
+    "stateCode": "CA",
+    "county": "Los Angeles County",
+    "countyFips": "06037",
     "acsYear": 2024,
     "population": {
       "total": 19004,
       "male": 9417,
       "female": 9587,
-      "medianAge": 51
+      "medianAge": 51.9
     },
     "income": {
       "medianHousehold": 187801,
-      "perCapita": 147098
+      "perCapita": 147098,
+      "medianHouseholdTopCoded": false
     },
     "housing": {
       "medianHomeValue": 2000001,
@@ -140,7 +149,10 @@ async function makeRequest() {
       "vacantUnits": 1502,
       "ownerOccupied": 5679,
       "renterOccupied": 2350,
-      "homeOwnershipRate": 70.7
+      "homeOwnershipRate": 70.7,
+      "medianHomeValueTopCoded": true,
+      "medianRentTopCoded": false,
+      "averageHouseholdSize": 2.36
     },
     "education": {
       "collegeEducatedPct": 68.1,
@@ -175,8 +187,30 @@ async function makeRequest() {
     "formatted": {
       "medianHouseholdIncome": "$187,801",
       "perCapitaIncome": "$147,098",
-      "medianHomeValue": "$2,000,001",
+      "medianHomeValue": "$2,000,000+",
       "medianRent": "$3,251"
+    },
+    "details": {
+      "households": 8029,
+      "age": {
+        "under18Pct": 15.2,
+        "over65Pct": 30.9
+      },
+      "commute": {
+        "meanMinutes": 28.4,
+        "driveAlonePct": 56.3,
+        "publicTransitPct": 0.7,
+        "walkedPct": 4.3,
+        "workFromHomePct": 35.1
+      },
+      "broadbandPct": 94.7,
+      "healthInsuredPct": 97.3,
+      "povertyRate": 9.2,
+      "otherLanguagePct": 44.1,
+      "veteranPct": 3.8,
+      "giniIndex": 0.5947,
+      "medianYearBuilt": 1966,
+      "rentBurdenPct": 41.3
     }
   }
 }

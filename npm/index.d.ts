@@ -27,6 +27,11 @@ declare module '@apiverve/zipdemographics' {
   interface ZIPDemographicsData {
       zip:        null | string;
       name:       null | string;
+      city:       null | string;
+      state:      null | string;
+      stateCode:  null | string;
+      county:     null | string;
+      countyFIPS: null | string;
       acsYear:    number | null;
       population: Population;
       income:     Income;
@@ -35,6 +40,34 @@ declare module '@apiverve/zipdemographics' {
       employment: Employment;
       race:       Race;
       formatted:  Formatted;
+      details:    Details;
+  }
+  
+  interface Details {
+      households:       number | null;
+      age:              Age;
+      commute:          Commute;
+      broadbandPct:     number | null;
+      healthInsuredPct: number | null;
+      povertyRate:      number | null;
+      otherLanguagePct: number | null;
+      veteranPct:       number | null;
+      giniIndex:        number | null;
+      medianYearBuilt:  number | null;
+      rentBurdenPct:    number | null;
+  }
+  
+  interface Age {
+      under18Pct: number | null;
+      over65Pct:  number | null;
+  }
+  
+  interface Commute {
+      meanMinutes:      number | null;
+      driveAlonePct:    number | null;
+      publicTransitPct: number | null;
+      walkedPct:        number | null;
+      workFromHomePct:  number | null;
   }
   
   interface Education {
@@ -59,19 +92,23 @@ declare module '@apiverve/zipdemographics' {
   }
   
   interface Housing {
-      medianHomeValue:   number | null;
-      medianRent:        number | null;
-      totalUnits:        number | null;
-      occupiedUnits:     number | null;
-      vacantUnits:       number | null;
-      ownerOccupied:     number | null;
-      renterOccupied:    number | null;
-      homeOwnershipRate: number | null;
+      medianHomeValue:         number | null;
+      medianRent:              number | null;
+      totalUnits:              number | null;
+      occupiedUnits:           number | null;
+      vacantUnits:             number | null;
+      ownerOccupied:           number | null;
+      renterOccupied:          number | null;
+      homeOwnershipRate:       number | null;
+      medianHomeValueTopCoded: boolean | null;
+      medianRentTopCoded:      boolean | null;
+      averageHouseholdSize:    number | null;
   }
   
   interface Income {
-      medianHousehold: number | null;
-      perCapita:       number | null;
+      medianHousehold:         number | null;
+      perCapita:               number | null;
+      medianHouseholdTopCoded: boolean | null;
   }
   
   interface Population {

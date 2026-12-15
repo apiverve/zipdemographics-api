@@ -1,7 +1,7 @@
 {
   "name": "@apiverve/zipdemographics",
-  "version": "1.2.7",
-  "description": "ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.",
+  "version": "1.2.8",
+  "description": "ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details=true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.",
   "main": "index.js",
   "types": "index.d.ts",
   "sideEffects": false,
