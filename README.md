@@ -1,6 +1,6 @@
 # [ZIP Demographics API](https://apiverve.com/marketplace/zipdemographics?utm_source&#x3D;github&amp;utm_medium&#x3D;referral&amp;utm_content&#x3D;readme)
 
-ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition.
+ZIP Demographics is a demographic data API for any US ZIP code, built on the US Census American Community Survey. Every plan gets total population and median household income, while paid plans add age, per-capita income, education, housing, employment, and racial composition. Paid plans can also pass details&#x3D;true for an extended profile: commute times and modes, broadband, health insurance, poverty, languages spoken, veterans, age bands and housing age.
 
 The ZIP Demographics API provides a simple, reliable way to integrate zip demographics functionality into your applications. Built for developers who need production-ready zip demographics capabilities without the complexity of building from scratch.
 
@@ -213,16 +213,22 @@ A real response from the ZIP Demographics API:
   "data": {
     "zip": "90210",
     "name": "ZCTA5 90210",
+    "city": "Beverly Hills",
+    "state": "California",
+    "stateCode": "CA",
+    "county": "Los Angeles County",
+    "countyFips": "06037",
     "acsYear": 2024,
     "population": {
       "total": 19004,
       "male": 9417,
       "female": 9587,
-      "medianAge": 51
+      "medianAge": 51.9
     },
     "income": {
       "medianHousehold": 187801,
-      "perCapita": 147098
+      "perCapita": 147098,
+      "medianHouseholdTopCoded": false
     },
     "housing": {
       "medianHomeValue": 2000001,
@@ -232,7 +238,10 @@ A real response from the ZIP Demographics API:
       "vacantUnits": 1502,
       "ownerOccupied": 5679,
       "renterOccupied": 2350,
-      "homeOwnershipRate": 70.7
+      "homeOwnershipRate": 70.7,
+      "medianHomeValueTopCoded": true,
+      "medianRentTopCoded": false,
+      "averageHouseholdSize": 2.36
     },
     "education": {
       "collegeEducatedPct": 68.1,
@@ -267,8 +276,30 @@ A real response from the ZIP Demographics API:
     "formatted": {
       "medianHouseholdIncome": "$187,801",
       "perCapitaIncome": "$147,098",
-      "medianHomeValue": "$2,000,001",
+      "medianHomeValue": "$2,000,000+",
       "medianRent": "$3,251"
+    },
+    "details": {
+      "households": 8029,
+      "age": {
+        "under18Pct": 15.2,
+        "over65Pct": 30.9
+      },
+      "commute": {
+        "meanMinutes": 28.4,
+        "driveAlonePct": 56.3,
+        "publicTransitPct": 0.7,
+        "walkedPct": 4.3,
+        "workFromHomePct": 35.1
+      },
+      "broadbandPct": 94.7,
+      "healthInsuredPct": 97.3,
+      "povertyRate": 9.2,
+      "otherLanguagePct": 44.1,
+      "veteranPct": 3.8,
+      "giniIndex": 0.5947,
+      "medianYearBuilt": 1966,
+      "rentBurdenPct": 41.3
     }
   }
 }
